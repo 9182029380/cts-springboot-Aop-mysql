@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: ganesh-festival-donations
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/springboot
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+server:
+  port: 9098
+
+logging:
+  level:
+    root: INFO
+    com:
+      ganeshdonations: DEBUG
+      ganeshdonations.aspect: DEBUG
+      ganeshdonations.aspect.PerformanceAspect: DEBUG
+      ganeshdonations.aspect.LoggingAspect: DEBUG
+    org:
+      springframework:
+        aop: DEBUG
+
+  file:
+    name: logs/ganesh-donations.log
+
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %logger{36} - %level - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
